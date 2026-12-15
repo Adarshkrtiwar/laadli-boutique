@@ -18,7 +18,7 @@ export const site = {
   name: "Laadli Boutique",
   area: "Andheri East, Mumbai",
   /** Live website address. Used for SEO and WhatsApp link previews. */
-  url: "https://YOUR-DOMAIN.com",
+  url: "https://laadli-boutique.vercel.app",
 
   /**
    * true  = the photos are stock photos for the demo (a small "sample photos"
