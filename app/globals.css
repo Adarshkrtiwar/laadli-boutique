@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* ==========================================================
+   Laadli Boutique — design tokens
+   Palette: wine #5b1228 · antique gold #c39a4b · ivory #fbf6ee
+   ========================================================== */
+@theme {
+  --color-wine: #5b1228;
+  --color-wine-deep: #3d0b1a;
+  --color-gold: #c39a4b;
+  --color-gold-soft: #e3cf9f;
+  --color-ivory: #fbf6ee;
+  --color-tint: #f5ecdd;
+  --color-ink: #2b171d;
+  --color-muted: #6a545b;
+  --color-line: rgb(195 154 75 / 0.45);
+
+  --font-serif: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-jost), system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --breakpoint-md: 600px;
+  --breakpoint-lg: 900px;
+  --breakpoint-nav: 1120px; /* width at which the full menu fits in the header */
+
+  --animate-marquee: marquee 38s linear infinite;
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-[17px] leading-[1.65] text-ink antialiased lg:text-lg;
+  }
+  h1, h2, h3 {
+    @apply font-serif font-medium leading-[1.08] text-wine;
+  }
+  h1 { font-size: clamp(2.7rem, 11.5vw, 4.1rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(2.1rem, 8vw, 3.3rem); }
+  h3 { font-size: 1.5rem; }
+  address { font-style: normal; }
+  :focus-visible {
+    outline: 2px solid var(--color-wine);
+    outline-offset: 3px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-gold-soft); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1160px] px-5 lg:px-10; }
+  .wrap-narrow { @apply mx-auto w-full max-w-[720px] px-5 lg:px-10; }
+  .sec { @apply py-[72px] lg:py-[120px]; }
+
+  .eyebrow {
+    @apply mb-3.5 text-[0.74rem] font-medium uppercase tracking-[0.26em] text-wine;
+  }
+
+  /* Buttons: 52px tall, easy thumb targets */
+  .btn {
+    @apply inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2.5 border border-wine px-[26px] py-3
+      text-[0.84rem] font-medium uppercase tracking-[0.16em] no-underline transition-colors duration-300;
+  }
+  .btn-wine { @apply bg-wine text-ivory hover:bg-wine-deep; }
+  .btn-line { @apply bg-transparent text-wine hover:bg-wine hover:text-ivory; }
+  .btn-gold { @apply border-gold bg-gold text-wine-deep hover:border-gold-soft hover:bg-gold-soft; }
+
+  /* Arch frames */
+  .arch { border-radius: 999px 999px 0 0; }
+  .arch-frame { @apply block border border-gold; border-radius: 999px 999px 0 0; }
+
+  /* Placeholder marker — anything still to be filled in */
+  mark.todo {
+    background: #fff1b8;
+    color: #4a3500;
+    padding: 1px 6px;
+    border-radius: 3px;
+    outline: 1px dashed #b98900;
+    font: 500 0.82em/1.5 var(--font-sans);
+    letter-spacing: 0;
+    text-transform: none;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  .photo-missing {
+    @apply absolute inset-0 grid place-content-center gap-2 text-center text-[0.7rem] tracking-wider text-gold-soft;
+    background:
+      radial-gradient(120% 80% at 50% 0%, rgb(195 154 75 / 0.22), transparent 60%),
+      linear-gradient(170deg, #6a1830, var(--color-wine-deep));
+  }
+
+  /* Rating stars */
+  .stars {
+    position: relative;
+    display: inline-block;
+    letter-spacing: 3px;
+    line-height: 1;
+    color: rgb(195 154 75 / 0.3);
+  }
+  .stars::before { content: "★★★★★"; }
+  .stars > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: var(--fill, 100%);
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--color-gold);
+  }
+
+  /* FAQ */
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    font: 400 1.6rem/1 var(--font-sans);
+    color: var(--color-gold);
+    transition: transform 0.3s;
+  }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Slow fade-and-rise on scroll — only if the visitor is fine with motion */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-on .reveal {
+    transition: opacity 1.1s cubic-bezier(0.2, 0.6, 0.2, 1), transform 1.1s cubic-bezier(0.2, 0.6, 0.2, 1);
+  }
+  .reveal-on .reveal:not(.in) {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
